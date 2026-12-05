@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/11/13 v0.45.1 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/05 v0.46 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -391,7 +391,7 @@
 \newcommand\SakristeigebetLaeuten{\newcommand\LaeutenPraeludium{\stk{Sakristeigebet, Läuten}{}}}
 \newcommand\Praeludium{\stk{Präludium}{}}
 \newcommand\LaeutenPraeludium{\stk{Läuten, Präludium}{}}
-\newcommand\Beginn{\Sakristeigebet, \LaeutenPraeludium}
+\newcommand\Beginn{\Sakristeigebet\LaeutenPraeludium}
 \newcommand\Einzug[1]{\stk{Einzug #1}{}}
 \newcommand\Votum{\stk{Trinitarisches Votum}{}}
 \newcommand\Begruessung{\Ansprache{Begrüßung}\begin{displayquote}\Large\Wochenspruch\end{displayquote}}
@@ -652,7 +652,6 @@ Amen.
 \newcommand\Hymnus[1]{\stk{Hymnus:}{#1}}
 
 \newcommand\Predigt[1]{
-    \stk{Predigt über \@predigttext}{}
     \if@predigt\subfile{#1}\newpage\else\ifthenelse{\equal{\@predigtlied}{}}{}{\Predigtlied{\@predigtlied}}\fi
 }
 
