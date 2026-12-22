@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/05 v0.46 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/24 v0.47 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -460,7 +460,7 @@
 \newcommand\Introitus[1]{\Lied{Introitus}{Int}{#1}}
 \newcommand\Psalm[1]{\Lied{Psalmgebet}{Ps}{#1}}
 \newcommand\Epistel[1]{\Text{Epistel}{Ep}{#1}}
-\newcommand\AltesTestament[1]{\Text{Altes Testament:}{AT}{#1}}
+\newcommand\AltesTestament[1]{\Text{Altes Testament}{AT}{#1}}
 \newcommand\Evangelium[1]{\Text{Evangelium}{Ev}{#1}}
 
 \newcommand\Credo[1]{\if@ausfuehrlich\begin{Gebetu}{Credo #1}
