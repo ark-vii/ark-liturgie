@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/24 v0.47 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/24 v0.48 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -453,7 +453,8 @@
 \newcommand\AKG[1]{\stk{Fürbitten}{#1}}
 \newcommand\AKGmitLied[2]{\stk{Fürbitten}{(#1) mit #2}\zulieder{\textit{Füb.} #2}}
 
-\newcommand\Dankgebet[1]{\stkNull{Schlußversikel}{}\stk{Dankgebet (#1)}{}}
+\newcommand\Schlussversikel{\stkNull{Schlußversikel}{}}
+\newcommand\Dankgebet[1]{\stk{Dankgebet (#1)}{}}
 
 \newcommand\DankgebetFB[1]{\stkNull{Schlußversikel}{}\stk{Dankgebet mit Fürbitten (#1)}{}}
 
