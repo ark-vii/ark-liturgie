@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/24 v0.48 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/28 v0.50 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -54,6 +54,7 @@
 \newcommand*{\autorEMail}[1]{\gdef\@autorEMail{#1}} \newcommand*{\@autorEMail}{}
 \newcommand*{\autorTelefon}[1]{\gdef\@autorTelefon{#1}} \newcommand*{\@autorTelefon}{}
 \newcommand*{\art}[1]{\gdef\@art{#1}} \newcommand*{\@art}{Hauptgottesdienst}
+\newcommand*{\titelgrafik}[1]{\gdef\@titelgrafik{#1}} \newcommand*{\@titelgrafik}{}
 \newcommand*{\ltitel}[1]{\gdef\@ltitel{#1}} \newcommand*{\@ltitel}{TITEL}
 \newcommand*{\feiertag}[1]{\gdef\@feiertag{#1}} \newcommand*{\@feiertag}{}
 \newcommand*{\wochenspruch}[1]{\gdef\@wochenspruch{#1}} \newcommand*{\@wochenspruch}{}
@@ -217,6 +218,8 @@
         \vfill {\noindent\huge\bfseries\textcolor{\@farbe!80}{\begin{addmargin}[0cm]{4cm}\@ltitel\end{addmargin}}}
         
         \noindent\@feiertag, \@gdatum\ (\@lesejahr)\\ \@ort
+
+        \ifthenelse{\equal{\@titelgrafik}{}}{}{\vfill\@titelgrafik}
 
         \begruendung{\vfill Mit Begründungen zu ausgewählten liturgischen Stücken.}
         
@@ -425,7 +428,7 @@
 \newcommand\Beichthandlung{\stk{Beichthandlung}{}}
 \newcommand\AbendmahlLied[1]{\if@abendmahl\Lied{Lied zum Abendmahl}{Abm}{#1}\else\STOPPFEHLER{ark-liturgie}{Kein Abendmahl in Dokumentenklasse.}\fi}
 \newcommand\Liedvers[1]{\Lied{Liedvers}{LV}{#1}}
-\newcommand\Wochenlied[1]{\Lied{Wochnlied}{WL}{#1}}
+\newcommand\Wochenlied[1]{\Lied{Wochenlied}{WL}{#1}}
 \newcommand\Hauptlied[1]{\Lied{Hauptlied}{HL}{#1}}
 \newcommand\Predigtlied[1]{\Lied{Predigtlied}{PL}{#1}}
 \newcommand\Schlusslied[1]{\Lied{Schlusslied}{SL}{#1}}
@@ -446,6 +449,7 @@
 \newcommand\Auszug{\stk{Auszug}{}}
 
 \newcommand\Confiteor{\stk{Confiteor}{}}
+\newcommand\Beichte{\if@beichte\filbreak\stk{Beichte (statt Confiteor)}{}\else\STOPPFEHLER{ark-liturgie}{Keine Beichte in Dokumentenklasse.}\fi}
 \newcommand\Schuldbekenntnis{\stk{Schuldbekenntnis}{}}
 \newcommand\Gnadenzusage{\stk{Gnadenzusage}{}}
 \newcommand\SConfiteor{\stk{Salutatio, Confiteor}{}}
