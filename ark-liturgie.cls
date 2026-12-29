@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/28 v0.50 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/29 v0.51 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -810,10 +810,12 @@ Amen.
 \newenvironment{Dankgebetu}[1]{ % vorher
     \Needspace{7\baselineskip}
     \Dankgebet{#1}
+    \begin{multicols}{2}[#1]
     %\begin{displayquote}
     \large
 }{ % danach
     %\end{displayquote}
+    \end{multicols}
 }
 
 \newenvironment{DankgebetFBu}[1]{ % vorher
