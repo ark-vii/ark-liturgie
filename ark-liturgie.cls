@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/30 v0.55.2 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/30 v0.56 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -536,7 +536,7 @@ Ich glaube an den Heiligen Geist, / die heilige christliche Kirche, / Gemeinscha
         \zulieder{\textit{\color{\@farbe!80} Komm.} #1}
     }
 }
-\newcommand\Segen[1]{\stk{#1 Segen}{}%
+\newcommand\Segen[1]{\nopagebreak\stk{#1 Segen}{}%
 \if@ausfuehrlich
 \begin{GebetHelfer}
 \Priest{\ifthenelse{\equal{#1}{Trinitarischer}}{%
@@ -730,7 +730,7 @@ Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilig
 
 \newenvironment{Kollekteu}{ % vorher
     \Needspace{7\baselineskip}
-    \Kollekte
+    \nopagebreak\Kollekte
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
@@ -745,6 +745,7 @@ Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilig
 }
 
 \newenvironment{GebetHelfer}{ % vorher
+    \nopagebreak
     \Needspace{7\baselineskip}
     \LARGE
 }{ % danach
@@ -752,7 +753,7 @@ Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilig
 }
 
 \newenvironment{AKGu}[2][]{ % vorher
-    \AKG{#2}
+    \nopagebreak\AKG{#2}
     \begin{multicols}{2}
     \begin{GebetHelfer}
 }{ % danach
@@ -762,14 +763,14 @@ Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilig
 }
 
 \newenvironment{Dankgebetu}[1]{ % vorher
-    \Dankgebet{#1}
+    \nopagebreak\Dankgebet{#1}
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
 }
 
 \newenvironment{DankgebetFBu}[1]{ % vorher
-    \DankgebetFB{#1}
+    \nopagebreak\DankgebetFB{#1}
     \begin{multicols}{2}
     \begin{GebetHelfer}
 }{ % danach
@@ -778,14 +779,14 @@ Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilig
 }
 
 \newenvironment{Gebetu}[1]{ % vorher
-    \stk{#1}{}
+    \nopagebreak\stk{#1}{}
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
 }
 
 \newenvironment{GebetPu}[1]{ % vorher
-    \paragraph{#1}
+    \nopagebreak\paragraph{#1}
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
@@ -793,7 +794,7 @@ Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilig
 
 \newenvironment{AKGmitLiedu}{ % vorher
     \Needspace{7\baselineskip}
-    \AKGmitLied
+    \nopagebreak\AKGmitLied
     \begin{GebetHelfer}
 }
 { % danach
