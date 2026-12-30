@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/30 v0.57.1 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/30 v0.58 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -9,9 +9,10 @@
 \newif\if@keinebusszeit\@keinebusszeittrue
 \DeclareOption{busszeit}{\@keinebusszeitfalse}
 
-\newif\if@ausfuehrlich\@ausfuehrlichfalse
-\DeclareOption{ausfuehrlich}{\@ausfuehrlichtrue}
-\DeclareOption{handout}{\@ausfuehrlichtrue\@predigttrue}
+\newif\if@ordinarium\@ordinariumfalse
+\DeclareOption{ausfuehrlich}{\@ordinariumtrue}
+\DeclareOption{ordinarium}{\@ordinariumtrue}
+\DeclareOption{handout}{\@ordinariumtrue\@predigttrue}
 
 \newif\if@abendmahl\@abendmahlfalse
 \DeclareOption{abendmahl}{\@abendmahltrue}
@@ -222,7 +223,7 @@
         
         \vfill {\noindent\huge\bfseries\textcolor{\@farbe!80}{\begin{addmargin}[0cm]{4cm}\@ltitel\end{addmargin}}}
         
-        \noindent\@feiertag, \@gdatum\ (\@lesejahr)\\ \@ort
+        \noindent\@feiertag, \@gdatum\ (\@lesejahr)\\ \@ort. \ordinarium{Mit Ordinarium.}
 
         \ifthenelse{\equal{\@titelgrafik}{}}{}{\vfill\@titelgrafik}
 
@@ -366,6 +367,7 @@
 % Rubriken
 \newcommand\rubrik[1]{\par\noindent\textcolor{\@farbe!80}{\upshape #1}\par}
 \newcommand\begruendung[1]{\if@begruendung\par\begin{addmargin}[2cm]{2cm}\color{OliveGreen}\footnotesize\itshape\noindent #1\normalfont\normalsize\end{addmargin}\par\fi}
+\newcommand\ordinarium[1]{\if@ordinarium#1\fi}
 \newcommand\rubriklang[1]{\noindent\begin{Rubrik}#1\end{Rubrik}}
 
 % Anweisungen am Rand
@@ -402,19 +404,28 @@
 \newcommand\Beginn{\Sakristeigebet\LaeutenPraeludium}
 \newcommand\Einzug[1]{\stk{Einzug #1}{}}
 \newcommand\Votum{\stk{Trinitarisches Votum}{}
-\if@ausfuehrlich
+\if@ordinarium
 \begin{GebetHelfer}
     Im Namen Gottes / des Vaters / des Sohnes / und des Heiligen Geistes. \Korr{Amen.}
 \end{GebetHelfer}
 \fi}
 \newcommand\Begruessung{\Ansprache{Begrüßung}\begin{displayquote}\Large\Wochenspruch\end{displayquote}}
 \newcommand\Salutatio{\stk{Salutatio}{}
-\if@ausfuehrlich
+\if@ordinarium
 \begin{GebetHelfer}
     \Priest{Der Herr sei mit euch.} \Korr{Und mit deinem Geist.}
 \end{GebetHelfer}
 \fi}
-\newcommand\VotumSalutatio{\stk{Votum, Salutatio}{}}
+\newcommand\VotumSalutatio{\stk{Votum, Salutatio}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    Im Namen Gottes / des Vaters / des Sohnes / und des Heiligen Geistes. \Korr{Amen.}
+\end{GebetHelfer}
+
+\begin{GebetHelfer}
+    \Priest{Der Herr sei mit euch.} \Korr{Und mit deinem Geist.}
+\end{GebetHelfer}
+\fi}
 \let\Gruss\Salutatio
 
 \newcommand\Eingangslied[1]{\Lied{Eingangslied}{EL}{#1}}
@@ -458,24 +469,87 @@
 
 \newcommand\Abkuendigungen{\stk{Abkündigungen}{}}
 
-\newcommand\SendungBenedicamus{\stk{Salutatio, Sendung, Benedicamus}{}}
+\newcommand\SendungBenedicamus{\stk{Salutatio, Sendung, Benedicamus}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Der Herr sei mit euch.} \Korr{Und mit deinem Geist.}
+
+    \Priest{Gehet im Frieden des Herrn.} \Korr{Gott sei ewiglich Dank.}
+\end{GebetHelfer}
+\fi}
 \newcommand\Postludium{\stk{Postludium}{}}
 \newcommand\StillesEnde{\stk{Stiller Auszug}{}}
 \newcommand\Auszug{\stk{Auszug}{}}
 
-\newcommand\Confiteor{\stk{Confiteor}{}}
+\newcommand\Confiteor{\stk{Confiteor}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
+    \Korr{Der Himmel und Erde gemacht hat.}
+
+    \dots
+\end{GebetHelfer}
+\fi}
 \newcommand\Beichte{\if@beichte\filbreak\stk{Beichte (statt Confiteor)}{}\else\STOPPFEHLER{ark-liturgie}{Keine Beichte in Dokumentenklasse.}\fi}
 \newcommand\Schuldbekenntnis{\stk{Schuldbekenntnis}{}}
 \newcommand\Gnadenzusage{\stk{Gnadenzusage}{}}
-\newcommand\SConfiteor{\stk{Salutatio, Confiteor}{}}
-\newcommand\SSchuldbekenntnis{\stk{Salutatio, Schuldbekenntnis}{}}
-\newcommand\AKG[1]{\stk{Fürbitten}{#1}}
-\newcommand\AKGmitLied[2]{\stk{Fürbitten}{(#1) mit #2}\zulieder{\textit{Füb.} #2}}
+\newcommand\SConfiteor{\stk{Salutatio, Confiteor}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Der Herr sei mit euch.} \Korr{Und mit deinem Geist.}
+    
+    \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
+    \Korr{Der Himmel und Erde gemacht hat.}
 
-\newcommand\Schlussversikel{\stkNull{Schlußversikel}{}}
-\newcommand\Dankgebet[1]{\stk{Dankgebet (#1)}{}}
+    \dots
+\end{GebetHelfer}
+\fi}
+\newcommand\SSchuldbekenntnis{\stk{Salutatio, Schuldbekenntnis}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Der Herr sei mit euch.} \Korr{Und mit deinem Geist.}
+    
+    \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
+    \Korr{Der Himmel und Erde gemacht hat.}
 
-\newcommand\DankgebetFB[1]{\stk{Dankgebet mit Fürbitten (#1)}{}}
+    \dots
+\end{GebetHelfer}
+\fi}
+\newcommand\AKG[1]{\stk{Fürbitten}{#1}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Oremus
+\end{GebetHelfer}
+\fi}
+\newcommand\AKGmitLied[2]{\stk{Fürbitten}{(#1) mit #2}\zulieder{\textit{Füb.} #2}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Oremus
+\end{GebetHelfer}
+\fi}
+
+\newcommand\Schlussversikel{\stkNull{Schlußversikel}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Danket dem Herrn, / denn er ist freundlich. \Opt{Hallelujah.}}\\
+    \Korr{Und seine Güte währet ewiglich. \Opt{Hallelujah.}}
+\end{GebetHelfer}
+\fi}
+\newcommand\Dankgebet[1]{\stk{Dankgebet (#1)}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Oremus
+
+    \dots
+\end{GebetHelfer}
+\fi}
+
+\newcommand\DankgebetFB[1]{\stk{Dankgebet mit Fürbitten (#1)}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Oremus
+\end{GebetHelfer}
+\fi}
 
 \newcommand\Introitus[1]{\Lied{Introitus}{Int}{#1}}
 \newcommand\Psalm[1]{\Lied{Psalmgebet}{Ps}{#1}}
@@ -483,13 +557,13 @@
 \newcommand\AltesTestament[1]{\Text{Altes Testament}{AT}{#1}}
 \newcommand\Evangelium[1]{\Text{Evangelium}{Ev}{#1}}
 
-\newcommand\Credo[1]{\if@ausfuehrlich\begin{Gebetu}{Credo #1}
+\newcommand\Credo[1]{\if@ordinarium\begin{Gebetu}{Credo #1}
 \ifthenelse{\equal{#1}{Apostolicum}}{%
-Ich glaube an Gott, den Vater, / den Allmächtigen, / den Schöpfer des Himmels und der Erde.\par 
+\enlargethispage{2em} Ich glaube an Gott, den Vater, / den Allmächtigen, / den Schöpfer des Himmels und der Erde.\par 
 Und an Jesus Christus, / seinen eingeborenen Sohn, unsern Herrn, / empfangen durch den Heiligen Geist, / geboren von der Jungfrau Maria, / gelitten unter Pontius Pilatus, / gekreuzigt, gestorben und begraben, / hinabgestiegen in das Reich des Todes, / am dritten Tage auferstanden von den Toten, / aufgefahren in den Himmel; / er sitzt zur Rechten Gottes, / des allmächtigen Vaters; / von dort wird er kommen, / zu richten die Lebenden und die Toten.\par
 Ich glaube an den Heiligen Geist, / die heilige christliche Kirche, / Gemeinschaft der Heiligen, / Vergebung der Sünden, / Auferstehung der Toten und das ewige Leben. Amen.%
 }{%
-Wir glauben an den einen Gott, / den Vater, / den Allmächtigen, / der alles geschaffen hat, / Himmel und Erde, / die sichtbare und die unsichtbare Welt.\par
+\enlargethispage{4em}Wir glauben an den einen Gott, / den Vater, / den Allmächtigen, / der alles geschaffen hat, / Himmel und Erde, / die sichtbare und die unsichtbare Welt.\par
 Und an den einen Herrn Jesus Christus, / Gottes eingeborenen Sohn, / aus dem Vater geboren vor aller Zeit: / Gott von Gott, / Licht vom Licht, / wahrer Gott vom wahren Gott, / gezeugt, nicht geschaffen, / eines Wesens mit dem Vater; / durch ihn ist alles geschaffen. Für uns Menschen und zu unserm Heil ist er vom Himmel gekommen, / hat Fleisch angenommen durch den Heiligen Geist / von der Jungfrau Maria und ist Mensch geworden. Er wurde für uns gekreuzigt unter Pontius Pilatus, / hat gelitten und ist begraben worden, / ist am dritten Tage auferstanden nach der Schrift / und aufgefahren in den Himmel. Er sitzt zur Rechten des Vaters  / und wird wiederkommen in Herrlichkeit, / zu richten die Lebenden und die Toten; / seiner Herrschaft wird kein Ende sein.\par
 Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus dem Vater und dem Sohn hervorgeht, / der mit dem Vater und dem Sohn angebetet und verherrlicht wird, / der gesprochen hat durch die Propheten, / und die eine, heilige, christliche und apostolische Kirche. Wir bekennen die eine Taufe zur Vergebung der Sünden. Wir erwarten die Auferstehung der Toten / und das Leben der kommenden Welt. Amen.%
 }
@@ -506,12 +580,43 @@ Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus 
 
 \newcommand\Totenglocke{\stk{Läuten der Totenglocke}{}}
 
-\newcommand\gabenbereitung{\stkNull{Gabenbereitung/Offertorium}{}}
-\newcommand\praefation{\stkNull{Präfationsdialog und Präfation}{}}
-\newcommand\epiklese{\stkNull{Epiklese}{}}
-\newcommand\anamnese{\stkNull{Anamnese}{}}
+\newcommand\gabenbereitung{\stkNull{Gabenbereitung/Offertorium}{}
+\if@ordinarium
+\rubrik{Allein.}
+\begin{GebetHelfer}
+    \Priest{Gepriesen bist du, / Herr, / unser Gott, / Schöpfer der Welt. Du schenkst das Brot, / die Frucht der Erde und der menschlichen Arbeit. Wir bringen dieses Brot vor dein Angesicht, / damit es uns das Brot des Lebens werde.}
 
-\newcommand\Vaterunser[1]{\ifstrempty{#1}{}{\zulieder{\textit{\color{\@farbe!80} VU.} #1}}\if@ausfuehrlich\begin{Gebetu}{Vaterunser\ifstrempty{#1}{}{: #1}}
+    \Priest{Gepriesen bist du, / Herr, / unser Gott, / Schöpfer der Welt. Du schenkst uns den Wein, / die Frucht des Weinstocks und der menschlichen Arbeit. Wir bringen diesen Kelch vor dein Angesicht, / damit er uns der Kelch des Heiles werde.}
+\end{GebetHelfer}
+\fi}
+
+\newcommand\praefation{\stkNull{Präfationsdialog und Präfation}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Der Herr sei mit euch.} \Korr{Und mit deinem Geist.}
+
+    \Priest{Erhebet eure Herzen.} \Korr{Wir erheben sie zum Herren.}
+
+    \Priest{Lasset uns danksagen / dem Herrn / unserem Gott.} \Korr{Das ist würdig und recht.}
+
+    \Priest{Wahrahft würdig ist es und recht, \dots}
+\end{GebetHelfer}
+\fi}
+\newcommand\epiklese{\stkNull{Epiklese}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Gelobet seist du, / Herr des Himmels und der Erde, / dass du dich über deine Geschöpfe erbarmt / und deinen eingebornen Sohn in unser Fleisch gesandt hast. / Wir danken dir für die Erlösung, / die du uns bereitet hast / durch das heilige, allgenugsame Opfer seines Leibes und Blutes / am Stamme des Kreuzes. In seinem Namen und zu seinem Gedächtnis versammelt, / bitten wir dich, Herr:\par Sende herab auf uns den Heiligen Geist, / heilige und erneuere uns nach Leib und Seele / und gib, / dass wir unter diesem Brot und Wein / deines Sohnes wahren Leib und Blut / im rechten Glauben / zu unserm Heil empfangen, / da wir jetzt nach seinem Befehl / sein eigen Testament / also handeln und brauchen.}
+\end{GebetHelfer}
+\fi}
+\newcommand\anamnese{\stkNull{Anamnese}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{So gedenken wir, / Herr, / himmlischer Vater, / des heilbringenden Leidens und Sterbens / deines lieben Sohnes Jesus Christus. Wir preisen seine sieghafte Auferstehung von den Toten / und getrösten uns seiner Auffahrt in dein himmlisches Heiligtum, / wo er, / unser Hoherpriester, / uns immerdar vor dir vertritt. Und wie wir alle / durch die Gemeinschaft seines Leibes und Blutes / ein Leib sind in Christus, / so bringe zusammen deine Gemeinde / von den Enden der Erde, / und lass uns / mit allen Gläubigen / das Hochzeitsmahl des Lammes feiern / in seinem Reich. Durch ihn sei dir, / allmächtiger Gott, / im Heiligen Geiste / Lob und Ehre, / Preis und Anbetung / jetzt und immerdar / und von Ewigkeit zu Ewigkeit.}\\
+    \Korr{Amen.}
+\end{GebetHelfer}
+\fi}
+
+\newcommand\Vaterunser[1]{\ifstrempty{#1}{}{\zulieder{\textit{\color{\@farbe!80} VU.} #1}}\if@ordinarium\begin{Gebetu}{Vaterunser\ifstrempty{#1}{}{: #1}}
     Vater unser im Himmel. Geheiligt werde dein Name. Dein Reich komme. Dein Wille geschehe, / wie im Himmel, so auf Erden. Unser tägliches Brot gib uns heute. Und vergib uns unsere Schuld, / wie auch wir vergeben unsern Schuldigern. Und führe uns nicht in Versuchung, / sondern erlöse uns von dem Bösen. Denn dein ist das Reich und die Kraft und die Herrlichkeit / in Ewigkeit. Amen.
 \end{Gebetu}
 \else
@@ -520,14 +625,58 @@ Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus 
 }
 \let\VaterunserAbm\Vaterunser
 
-\newcommand\VerbaTestamenti{\stkNull{Einsetzungsworte}{}}
-\newcommand\HauptmannvonKapernaum{\stkNull{Hauptmann von Kapernaum}{}}
+\newcommand\VerbaTestamenti{\stkNull{Einsetzungsworte}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Unser Herr Jesus Christus, / in der Nacht, da verraten ward, / nahm er das Brot, / dankte und brach's / und gab's seinen Jüngern und sprach: \textsc{Nehmet hin und esst, / das ist mein Leib, / der für euch gegeben wird. Solches tut / zu meinem Gedächtnis.}}
+
+    \rubrik{Elevation.}
+
+    \Priest{Desselbigengleichen nahm er auch den Kelch / nach dem Abendmahl, / und dankte / und gab ihnen den und sprach: \textsc{Nehmet hin und trinket alle daraus, / dieser Kelch ist das neue Testament in meinem Blut, / das für euch vergossen wird / zur Vergebung der Sünden. Solches tut, / so oft ihr's trinket, / zu meinem Gedächtnis.}}
+
+    \rubrik{Elevation.}
+\end{GebetHelfer}
+\fi}
+\newcommand\HauptmannvonKapernaum{\stkNull{Hauptmann von Kapernaum}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    Herr, / ich bin nicht wert, / dass du eingehst unter mein Dach. Aber sprich nur ein Wort, / so wird meine Seele gesund.
+\end{GebetHelfer}
+\fi}
 \newcommand\abendmahlLied[1]{\if@abendmahl\Lied{Lied zum Abendmahl}{Abm}{#1}\else\STOPPFEHLER{ark-liturgie}{Kein Abendmahl in Dokumentenklasse.}\fi}
-\newcommand\Sanctus{\stkNull{Sanctus}{}}
-\newcommand\Akklamation{\stkNull{Geheimnis des Glaubens}{}}
+\newcommand\Sanctus{\stkNull{Sanctus}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    Heilig, heilig, heilig / ist der Herre Zebaoth, / alle Lande sind seiner Ehre voll. Hosianna in der Höhe! Gebenedeit sei, der da kommt / im Namen des Herrn. Hosianna in der Höhe!
+\end{GebetHelfer}
+\fi}
+\newcommand\Akklamation{\stkNull{Geheimnis des Glaubens}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    Deinen Tod, o Herr, verkünden wir, / und deine Auferstehung preisen wir, / bis du kommst in Herrlichkeit.
+\end{GebetHelfer}
+\fi}
 \let\GeheimnisDesGlaubens\Akklamation
-\newcommand\Friedensgruss{\stkNull{Friedensgruß}{}}
-\newcommand\AgnusDei{\stkNull{Agnus Dei}{}}
+\newcommand\Friedensgruss{\stkNull{Friedensgruß}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Der Friede des Herren / sei mit euch allen.} \Korr{Amen.}
+
+    \Priest{Und nun gebt einander ein Zeichen des Friedens mit den Worten: \textit{Friede sei mit dir.}}
+\end{GebetHelfer}
+\fi}
+\newcommand\AgnusDei{\stkNull{Agnus Dei}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    Christe, du Lamm Gottes, / der du trägst die Sünd der Welt, / erbarm dich unser.
+    
+    Christe, du Lamm Gottes, / der du trägst die Sünd der Welt, / erbarm dich unser.
+    
+    Christe, du Lamm Gottes, / der du trägst die Sünd der Welt, / gib uns deinen Frieden.
+    
+    Amen.
+\end{GebetHelfer}
+\fi}
 \newcommand\Kommunion[1]{
     \ifstrempty{#1}{
         \stkNull{Kommunion}{}
@@ -535,18 +684,40 @@ Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus 
         \stkNull{Kommunion, dazu #1}{}
         \zulieder{\textit{\color{\@farbe!80} Komm.} #1}
     }
+    \if@ordinarium
+    \begin{GebetHelfer}
+        \Priest{Christi Leib / für dich gegeben.}\\
+        \Korr{Amen.}
+
+        \Priest{Christi Blut / für dich vergossen.}\\
+        \Korr{Amen.}
+    \end{GebetHelfer}
+    \fi
 }
+\newcommand\Einladung{\stkNull{Einladung}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Priest{Und nun kommt herzu, / denn es ist alles bereit. Sehet und schmecket, / wie freundlich der Herr ist. Wohl dem, / der auf ihn trauet.}
+\end{GebetHelfer}
+\fi}
 \newcommand\Segen[1]{\stk{#1 Segen}{}%
-\if@ausfuehrlich
+\if@ordinarium
 \begin{GebetHelfer}
 \Priest{\ifthenelse{\equal{#1}{Trinitarischer}}{%
 Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilige Geist.
-}{
+}{%
 Der Herr segne euch / und behüte euch. Der Herr lasse sein Angesicht leuchten über euch / und sei euch gnädig. Der Herr erhebe sein Angesicht auf euch / und gebe euch Frieden.
 }} \Korr{Amen.}
 \end{GebetHelfer}
 \fi}
-\newcommand\Kollekte[1]{\stk{Kollektengebet}{(#1)}}
+\newcommand\Kollekte[1]{\stk{Kollektengebet}{(#1)}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Oremus
+
+    \dots
+\end{GebetHelfer}
+\fi}
 \newcommand\Tagesgebet{\stk{Tagesgebet}{}}
 \newcommand\Eingangsgebet{\stk{Eingangsgebet}{}}
 
@@ -773,11 +944,9 @@ Der Herr segne euch / und behüte euch. Der Herr lasse sein Angesicht leuchten �
 
 \newenvironment{DankgebetFBu}[1]{ % vorher
     \nopagebreak[4]\DankgebetFB{#1}
-    \begin{multicols}{2}
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
-    \end{multicols}
 }
 
 \newenvironment{Gebetu}[1]{ % vorher
