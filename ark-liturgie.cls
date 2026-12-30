@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/30 v0.54 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/30 v0.55 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -401,9 +401,19 @@
 \newcommand\LaeutenPraeludium{\stk{Läuten, Präludium}{}}
 \newcommand\Beginn{\Sakristeigebet\LaeutenPraeludium}
 \newcommand\Einzug[1]{\stk{Einzug #1}{}}
-\newcommand\Votum{\stk{Trinitarisches Votum}{}}
+\newcommand\Votum{\stk{Trinitarisches Votum}{}
+\if@ausfuehrlich
+\begin{GebetHelfer}
+    Im Namen Gottes / des Vaters / des Sohnes / und des Heiligen Geistes. \Korr{Amen.}
+\end{GebetHelfer}
+\fi}
 \newcommand\Begruessung{\Ansprache{Begrüßung}\begin{displayquote}\Large\Wochenspruch\end{displayquote}}
-\newcommand\Salutatio{\stk{Salutatio}{}}
+\newcommand\Salutatio{\stk{Salutatio}{}
+\if@ausfuehrlich
+\begin{GebetHelfer}
+    \Priest{Der Herr sei mit euch.} \Korr{Und mit deinem Geist.}
+\end{GebetHelfer}
+\fi}
 \newcommand\VotumSalutatio{\stk{Votum, Salutatio}{}}
 \let\Gruss\Salutatio
 
@@ -477,13 +487,11 @@
 \ifthenelse{\equal{#1}{Nicaenum}}{%
 Wir glauben an den einen Gott, / den Vater, / den Allmächtigen, / der alles geschaffen hat, / Himmel und Erde, / die sichtbare und die unsichtbare Welt.\par
 Und an den einen Herrn Jesus Christus, / Gottes eingeborenen Sohn, / aus dem Vater geboren vor aller Zeit: / Gott von Gott, / Licht vom Licht, / wahrer Gott vom wahren Gott, / gezeugt, nicht geschaffen, / eines Wesens mit dem Vater; / durch ihn ist alles geschaffen. Für uns Menschen und zu unserm Heil ist er vom Himmel gekommen, / hat Fleisch angenommen durch den Heiligen Geist / von der Jungfrau Maria und ist Mensch geworden. Er wurde für uns gekreuzigt unter Pontius Pilatus, / hat gelitten und ist begraben worden, / ist am dritten Tage auferstanden nach der Schrift / und aufgefahren in den Himmel. Er sitzt zur Rechten des Vaters  / und wird wiederkommen in Herrlichkeit, / zu richten die Lebenden und die Toten; / seiner Herrschaft wird kein Ende sein.\par
-Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus dem Vater und dem Sohn hervorgeht, / der mit dem Vater und dem Sohn angebetet und verherrlicht wird, / der gesprochen hat durch die Propheten, / und die eine, heilige, christliche und apostolische Kirche. Wir bekennen die eine Taufe zur Vergebung der Sünden. Wir erwarten die Auferstehung der Toten / und das Leben der kommenden Welt.\par
-Amen.%
+Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus dem Vater und dem Sohn hervorgeht, / der mit dem Vater und dem Sohn angebetet und verherrlicht wird, / der gesprochen hat durch die Propheten, / und die eine, heilige, christliche und apostolische Kirche. Wir bekennen die eine Taufe zur Vergebung der Sünden. Wir erwarten die Auferstehung der Toten / und das Leben der kommenden Welt. Amen.%
 }{%
 Ich glaube an Gott, den Vater, / den Allmächtigen, / den Schöpfer des Himmels und der Erde.\par 
 Und an Jesus Christus, / seinen eingeborenen Sohn, unsern Herrn, / empfangen durch den Heiligen Geist, / geboren von der Jungfrau Maria, / gelitten unter Pontius Pilatus, / gekreuzigt, gestorben und begraben, / hinabgestiegen in das Reich des Todes, / am dritten Tage auferstanden von den Toten, / aufgefahren in den Himmel; / er sitzt zur Rechten Gottes, / des allmächtigen Vaters; / von dort wird er kommen, / zu richten die Lebenden und die Toten.\par
-Ich glaube an den Heiligen Geist, / die heilige christliche Kirche, / Gemeinschaft der Heiligen, / Vergebung der Sünden, / Auferstehung der Toten und das ewige Leben.\par
-Amen.%
+Ich glaube an den Heiligen Geist, / die heilige christliche Kirche, / Gemeinschaft der Heiligen, / Vergebung der Sünden, / Auferstehung der Toten und das ewige Leben. Amen.%
 }
 \end{Gebetu}
 \else
@@ -504,7 +512,7 @@ Amen.%
 \newcommand\anamnese{\stkNull{Anamnese}{}}
 
 \newcommand\Vaterunser[1]{\ifstrempty{#1}{}{\zulieder{\textit{\color{\@farbe!80} VU.} #1}}\if@ausfuehrlich\begin{Gebetu}{Vaterunser\ifstrempty{#1}{}{: #1}}
-    Vater unser im Himmel. Geheiligt werde dein Name. Dein Reich komme. Dein Wille geschehe, / wie im Himmel, so auf Erden. Unser tägliches Brot gib uns heute. Und vergib uns unsere Schuld, / wie auch wir vergeben unsern Schuldigern. Und führe uns nicht in Versuchung, / sondern erlöse uns von dem Bösen. Denn dein ist das Reich und die Kraft und die Herrlichkeit / in Ewigkeit.\par Amen.
+    Vater unser im Himmel. Geheiligt werde dein Name. Dein Reich komme. Dein Wille geschehe, / wie im Himmel, so auf Erden. Unser tägliches Brot gib uns heute. Und vergib uns unsere Schuld, / wie auch wir vergeben unsern Schuldigern. Und führe uns nicht in Versuchung, / sondern erlöse uns von dem Bösen. Denn dein ist das Reich und die Kraft und die Herrlichkeit / in Ewigkeit. Amen.
 \end{Gebetu}
 \else
     \stk{Vaterunser\ifstrempty{#1}{}{: #1}}{}
@@ -528,7 +536,16 @@ Amen.%
         \zulieder{\textit{\color{\@farbe!80} Komm.} #1}
     }
 }
-\newcommand\Segen[1]{\stk{#1 Segen}{}}
+\newcommand\Segen[1]{\stk{#1 Segen}{}%
+\if@ausfuehrlich
+\begin{GebetHelfer}
+\Priest{\ifthenelse{\equal{#1}{Trinitarischer}}{%
+Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilige Geist.
+}{
+    Der Herr segne euch / und behüte euch. Der Herr lassen sein Angesicht leuchten über euch / und sei euch gnädig. Der Herr erhebe sein Angesicht auf euch / und gebe euch Frieden.
+}} \Korr{Amen.}
+\end{GebetHelfer}
+\fi}
 \newcommand\Kollekte[1]{\stk{Kollektengebet}{(#1)}}
 \newcommand\Tagesgebet{\stk{Tagesgebet}{}}
 \newcommand\Eingangsgebet{\stk{Eingangsgebet}{}}
@@ -729,63 +746,56 @@ Amen.%
     \par
 }
 
-\newenvironment{AKGu}[2][]{ % vorher
+\newenvironment{GebetHelfer}{ % vorher
     \Needspace{7\baselineskip}
-    \AKG{#2}
-    \begin{multicols}{2}[#1]
-    \large
+    \LARGE
 }{ % danach
-    \end{multicols}
+    \par
+}
+
+\newenvironment{AKGu}[2][]{ % vorher
+    \AKG{#2}
+    \begin{GebetHelfer}
+}{ % danach
+    \end{GebetHelfer}
     \par
 }
 
 \newenvironment{Dankgebetu}[1]{ % vorher
-    \Needspace{7\baselineskip}
     \Dankgebet{#1}
-    \large
+    \begin{GebetHelfer}
 }{ % danach
-    \par
+    \end{GebetHelfer}
 }
 
 \newenvironment{DankgebetFBu}[1]{ % vorher
-    \Needspace{7\baselineskip}
     \DankgebetFB{#1}
-    \begin{multicols}{2}
-    \large
+    \begin{GebetHelfer}
 }{ % danach
-    \end{multicols}
-    \par
+    \end{GebetHelfer}
 }
 
 \newenvironment{Gebetu}[1]{ % vorher
-    \Needspace{7\baselineskip}
     \stk{#1}{}
-    %\begin{multicols}{2}
-    \LARGE
+    \begin{GebetHelfer}
 }{ % danach
-    %\end{multicols}
-    \par
+    \end{GebetHelfer}
 }
 
 \newenvironment{GebetPu}[1]{ % vorher
-    \Needspace{7\baselineskip}
     \paragraph{#1}
-    \begin{multicols}{2}
-    \large
+    \begin{GebetHelfer}
 }{ % danach
-    \end{multicols}
-    \par
+    \end{GebetHelfer}
 }
 
 \newenvironment{AKGmitLiedu}{ % vorher
     \Needspace{7\baselineskip}
     \AKGmitLied
-    \begin{multicols}{2}
-    \large
+    \begin{GebetHelfer}
 }
 { % danach
-    \end{multicols}
-    \par
+    \end{GebetHelfer}
 }
 
 \newenvironment{EpistelU}[1]{ % vorher
