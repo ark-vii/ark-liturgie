@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/30 v0.52 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/30 v0.54 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -146,6 +146,11 @@
 
 %% Layout
 %\pagestyle{empty}
+\RequirePackage{lettrine}
+\renewcommand{\LettrineFontHook}{\color{\@farbe!80}}
+\def\xlettrine #1#2 {% note the space before {
+  \lettrine{#1}{#2} % a trailing space
+}
 
 %% Automatische Verteilerliste
 \newcommand\Verteiler[1]{\begin{itemize}#1\end{itemize}}
@@ -460,7 +465,7 @@
 \newcommand\Schlussversikel{\stkNull{Schlußversikel}{}}
 \newcommand\Dankgebet[1]{\stk{Dankgebet (#1)}{}}
 
-\newcommand\DankgebetFB[1]{\stkNull{Schlußversikel}{}\stk{Dankgebet mit Fürbitten (#1)}{}}
+\newcommand\DankgebetFB[1]{\stk{Dankgebet mit Fürbitten (#1)}{}}
 
 \newcommand\Introitus[1]{\Lied{Introitus}{Int}{#1}}
 \newcommand\Psalm[1]{\Lied{Psalmgebet}{Ps}{#1}}
@@ -469,66 +474,16 @@
 \newcommand\Evangelium[1]{\Text{Evangelium}{Ev}{#1}}
 
 \newcommand\Credo[1]{\if@ausfuehrlich\begin{Gebetu}{Credo #1}
-\ifthenelse{\equal{#1}{Nicaenum}}{
-Wir glauben an den einen Gott,\\
-den Vater,\\
-den Allmächtigen,\\
-der alles geschaffen hat,\\
-Himmel und Erde,\\
-die sichtbare und die unsichtbare Welt.\par
-Und an den einen Herrn Jesus Christus,\\
-Gottes eingeborenen Sohn,\\
-aus dem Vater geboren vor aller Zeit:\\
-Gott von Gott,\\
-Licht vom Licht,\\
-wahrer Gott vom wahren Gott,\\
-gezeugt, nicht geschaffen,\\
-eines Wesens mit dem Vater;\\
-durch ihn ist alles geschaffen.\\
-Für uns Menschen und zu unserm Heil ist er vom Himmel gekommen,\\
-hat Fleisch angenommen durch den Heiligen Geist\\
-von der Jungfrau Maria und ist Mensch geworden.\\
-Er wurde für uns gekreuzigt unter Pontius Pilatus,\\
-hat gelitten und ist begraben worden,\\
-ist am dritten Tage auferstanden nach der Schrift\\
-und aufgefahren in den Himmel.\\
-Er sitzt zur Rechten des Vaters\\
-und wird wiederkommen in Herrlichkeit,\\
-zu richten die Lebenden und die Toten;\\
-seiner Herrschaft wird kein Ende sein.\par
-Wir glauben an den Heiligen Geist,\\
-der Herr ist und lebendig macht,\\
-der aus dem Vater und dem Sohn hervorgeht,\\
-der mit dem Vater und dem Sohn angebetet und verherrlicht wird,\\
-der gesprochen hat durch die Propheten,\\
-und die eine, heilige, christliche und apostolische Kirche.\\
-Wir bekennen die eine Taufe zur Vergebung der Sünden.\\
-Wir erwarten die Auferstehung der Toten\\
-und das Leben der kommenden Welt.\par
-Amen.
-}{
-Ich glaube an Gott, den Vater,\\
-den Allmächtigen,\\
-den Schöpfer des Himmels und der Erde.\par 
-Und an Jesus Christus,\\
-seinen eingeborenen Sohn, unsern Herrn,\\
-empfangen durch den Heiligen Geist,\\
-geboren von der Jungfrau Maria,\\
-gelitten unter Pontius Pilatus,\\
-gekreuzigt, gestorben und begraben,\\
-hinabgestiegen in das Reich des Todes,\\
-am dritten Tage auferstanden von den Toten,\\
-aufgefahren in den Himmel;\\
-er sitzt zur Rechten Gottes,\\
-des allmächtigen Vaters;\\
-von dort wird er kommen,\\
-zu richten die Lebenden und die Toten.\par
-Ich glaube an den Heiligen Geist,\\
-die heilige christliche Kirche,\\
-Gemeinschaft der Heiligen,\\
-Vergebung der Sünden,\\
-Auferstehung der Toten und das ewige Leben.\par
-Amen.
+\ifthenelse{\equal{#1}{Nicaenum}}{%
+Wir glauben an den einen Gott, / den Vater, / den Allmächtigen, / der alles geschaffen hat, / Himmel und Erde, / die sichtbare und die unsichtbare Welt.\par
+Und an den einen Herrn Jesus Christus, / Gottes eingeborenen Sohn, / aus dem Vater geboren vor aller Zeit: / Gott von Gott, / Licht vom Licht, / wahrer Gott vom wahren Gott, / gezeugt, nicht geschaffen, / eines Wesens mit dem Vater; / durch ihn ist alles geschaffen. Für uns Menschen und zu unserm Heil ist er vom Himmel gekommen, / hat Fleisch angenommen durch den Heiligen Geist / von der Jungfrau Maria und ist Mensch geworden. Er wurde für uns gekreuzigt unter Pontius Pilatus, / hat gelitten und ist begraben worden, / ist am dritten Tage auferstanden nach der Schrift / und aufgefahren in den Himmel. Er sitzt zur Rechten des Vaters  / und wird wiederkommen in Herrlichkeit, / zu richten die Lebenden und die Toten; / seiner Herrschaft wird kein Ende sein.\par
+Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus dem Vater und dem Sohn hervorgeht, / der mit dem Vater und dem Sohn angebetet und verherrlicht wird, / der gesprochen hat durch die Propheten, / und die eine, heilige, christliche und apostolische Kirche. Wir bekennen die eine Taufe zur Vergebung der Sünden. Wir erwarten die Auferstehung der Toten / und das Leben der kommenden Welt.\par
+Amen.%
+}{%
+Ich glaube an Gott, den Vater, / den Allmächtigen, / den Schöpfer des Himmels und der Erde.\par 
+Und an Jesus Christus, / seinen eingeborenen Sohn, unsern Herrn, / empfangen durch den Heiligen Geist, / geboren von der Jungfrau Maria, / gelitten unter Pontius Pilatus, / gekreuzigt, gestorben und begraben, / hinabgestiegen in das Reich des Todes, / am dritten Tage auferstanden von den Toten, / aufgefahren in den Himmel; / er sitzt zur Rechten Gottes, / des allmächtigen Vaters; / von dort wird er kommen, / zu richten die Lebenden und die Toten.\par
+Ich glaube an den Heiligen Geist, / die heilige christliche Kirche, / Gemeinschaft der Heiligen, / Vergebung der Sünden, / Auferstehung der Toten und das ewige Leben.\par
+Amen.%
 }
 \end{Gebetu}
 \else
@@ -548,38 +503,12 @@ Amen.
 \newcommand\epiklese{\stkNull{Epiklese}{}}
 \newcommand\anamnese{\stkNull{Anamnese}{}}
 
-\newcommand\Vaterunser[1]{%
-    \if@ausfuehrlich
-        \begin{Gebetu}{%
-            \ifstrempty{#1}{%
-                Vaterunser
-            }{%
-                Vaterunser: #1
-                \zulieder{\textit{\color{\@farbe!80} VU.} #1}
-            }
-        }
-        Vater unser im Himmel.\newline
-        Geheiligt werde dein Name.\newline
-        Dein Reich komme.\newline
-        Dein Wille geschehe,\newline
-        wie im Himmel, so auf Erden.\newline
-        Unser tägliches Brot gib uns heute.\newline
-        Und vergib uns unsere Schuld,\newline
-        wie auch wir vergeben unsern Schuldigern.\newline
-        Und führe uns nicht in Versuchung,\newline
-        sondern erlöse uns von dem Bösen.\newline
-        Denn dein ist das Reich und die Kraft und die Herrlichkeit\newline
-        in Ewigkeit.\newline
-        Amen.
-        \end{Gebetu}
-    \else
-        \ifstrempty{#1}{%
-            \stk{Vaterunser}{}
-        }{%
-            \stk{Vaterunser: #1}{}
-            \zulieder{\textit{\color{\@farbe!80} VU.} #1}
-        }
-    \fi
+\newcommand\Vaterunser[1]{\ifstrempty{#1}{}{\zulieder{\textit{\color{\@farbe!80} VU.} #1}}\if@ausfuehrlich\begin{Gebetu}{Vaterunser\ifstrempty{#1}{}{: #1}}
+    Vater unser im Himmel. Geheiligt werde dein Name. Dein Reich komme. Dein Wille geschehe, / wie im Himmel, so auf Erden. Unser tägliches Brot gib uns heute. Und vergib uns unsere Schuld, / wie auch wir vergeben unsern Schuldigern. Und führe uns nicht in Versuchung, / sondern erlöse uns von dem Bösen. Denn dein ist das Reich und die Kraft und die Herrlichkeit / in Ewigkeit.\par Amen.
+\end{Gebetu}
+\else
+    \stk{Vaterunser\ifstrempty{#1}{}{: #1}}{}
+\fi
 }
 \let\VaterunserAbm\Vaterunser
 
@@ -718,13 +647,16 @@ Amen.
         \Priest{Gnade sei mit \mbox{euch /} und Friede von Gott, unserm \mbox{Vater, /} und dem Herrn Jesus Christus.}\hfill \Korr{Amen.} % Kanzelgruß
         \par
         \rubrik{\Opt{Gebet vor der Predigt}}
+        \par
         \vspace{0.5cm}
         \setstretch{1.5}
     }{ % danach
         \setstretch{1}
         \vspace{0.5cm}
         \par\Kanzelsegen % Kanzelsegen
-        \par\rubrik{\Opt{Gebet nach der Predigt}}
+        \par
+        \rubrik{\Opt{Gebet nach der Predigt}}
+        \par
         %\begin{center}Amen.\end{center}
         %\KOMAoptions{paper=A4}
         \normalsize
@@ -733,6 +665,7 @@ Amen.
         %\normalsize
         \cleardoublepage
         %\recalctypearea
+        \par
     }
 \else
     \excludecomment{predigt}
@@ -782,83 +715,77 @@ Amen.
     \Needspace{7\baselineskip}
     \Kollekte
     \begin{displayquote}
-    \Large
+    \LARGE
 }{ % danach
     \end{displayquote}
+    \par
 }
 
 \newenvironment{Begruessungu}{ % vorher
     \Needspace{7\baselineskip}
     \Begruessung
-    \begin{displayquote}
-    \Large
+    \LARGE
 }{ % danach
-    \end{displayquote}
+    \par
 }
 
 \newenvironment{AKGu}[2][]{ % vorher
     \Needspace{7\baselineskip}
     \AKG{#2}
     \begin{multicols}{2}[#1]
-    %\begin{displayquote}
     \large
 }{ % danach
-    %\end{displayquote}
     \end{multicols}
+    \par
 }
 
 \newenvironment{Dankgebetu}[1]{ % vorher
     \Needspace{7\baselineskip}
     \Dankgebet{#1}
-    %\begin{displayquote}
     \large
 }{ % danach
-    %\end{displayquote}
+    \par
 }
 
 \newenvironment{DankgebetFBu}[1]{ % vorher
     \Needspace{7\baselineskip}
     \DankgebetFB{#1}
     \begin{multicols}{2}
-    %\begin{displayquote}
     \large
 }{ % danach
-    %\end{displayquote}
     \end{multicols}
+    \par
 }
 
 \newenvironment{Gebetu}[1]{ % vorher
     \Needspace{7\baselineskip}
     \stk{#1}{}
-    \begin{multicols}{2}
-    %\begin{displayquote}
-    \large
+    %\begin{multicols}{2}
+    \LARGE
 }{ % danach
-    %\end{displayquote}
-    \end{multicols}
+    %\end{multicols}
+    \par
 }
 
 \newenvironment{GebetPu}[1]{ % vorher
     \Needspace{7\baselineskip}
     \paragraph{#1}
     \begin{multicols}{2}
-    %\begin{displayquote}
     \large
 }{ % danach
-    %\end{displayquote}
     \end{multicols}
+    \par
 }
 
 \newenvironment{AKGmitLiedu}{ % vorher
     \Needspace{7\baselineskip}
     \AKGmitLied
     \begin{multicols}{2}
-    %\begin{displayquote}
     \large
 }
 { % danach
-    %\end{displayquote}
     \end{multicols}
+    \par
 }
 
 \newenvironment{EpistelU}[1]{ % vorher
@@ -877,7 +804,7 @@ Amen.
     \par\null\hfill \mbox{\normalsize \EpistelU@ref}
     \end{multicols}
     %\Needspace{7\baselineskip}
-    \newpage
+    \par\newpage
 }
 
 \newenvironment{ATU}[1]{ % vorher
@@ -895,7 +822,7 @@ Amen.
     %\end{displayquote}
     \par\null\hfill \mbox{\normalsize \ATU@ref}
     \end{multicols}
-    \newpage
+    \par\newpage
 }
 
 \newenvironment{EvangeliumU}[1]{ % vorher
@@ -913,7 +840,7 @@ Amen.
     %\end{displayquote}
     \par\null\hfill \mbox{\normalsize \EvangeliumU@ref}
     \end{multicols}
-    \newpage
+    \par\newpage
 }
 
 \newenvironment{LesungU}[1]{ % vorher
@@ -931,18 +858,17 @@ Amen.
     %\end{displayquote}
     \par\null\hfill \mbox{\normalsize \LesungU@ref}
     \end{multicols}
-    \newpage
+    \par\newpage
 }
 
 \newenvironment{predigtschlussgebet}{ % vorher
     \Needspace{5\baselineskip}
     \subsubsection*{Predigtschlußgebet}
-    %\begin{displayquote}
     \LARGE
     \Priest{}
 }{ % danach
     \Korr{Amen.}
-    %\end{displayquote}
+    \par
 }
 
 \setcounter{tocdepth}{2}
