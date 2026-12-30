@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/30 v0.56.1 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/30 v0.57 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -554,10 +554,12 @@ Der Herr segne euch / und beh√ºte euch. Der Herr lasse sein Angesicht leuchten √
 \newcommand\stkNull[2]{%
     \filbreak
     \subsection*{#1\ifthenelse{\equal{#2}{}}{}{:}\ #2\hfill\hyperref[ablauf]{\normalfont\footnotesize\itshape [Ablauf]}}
+    \nopagebreak[4]
 }
 \newcommand\stk[2]{ %
-    \stkNull{#1}{#2}
+    \stkNull{#1}{#2}%
     \ifthenelse{\equal{#2}{}}{\addcontentsline{toc}{subsection}{#1\ #2}}{\addcontentsline{toc}{subsection}{#1:\ #2}}
+    \nopagebreak[4]
 }
 
 % Lied
@@ -730,7 +732,7 @@ Der Herr segne euch / und beh√ºte euch. Der Herr lasse sein Angesicht leuchten √
 
 \newenvironment{Kollekteu}{ % vorher
     \Needspace{7\baselineskip}
-    \nopagebreak\Kollekte
+    \nopagebreak[4]\Kollekte
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
@@ -745,15 +747,15 @@ Der Herr segne euch / und beh√ºte euch. Der Herr lasse sein Angesicht leuchten √
 }
 
 \newenvironment{GebetHelfer}{ % vorher
-    \nopagebreak
-    \Needspace{7\baselineskip}
+    \nopagebreak[4]
     \LARGE
 }{ % danach
     \par
+    \filbreak
 }
 
 \newenvironment{AKGu}[2][]{ % vorher
-    \nopagebreak\AKG{#2}
+    \nopagebreak[4]\AKG{#2}
     \begin{multicols}{2}
     \begin{GebetHelfer}
 }{ % danach
@@ -763,14 +765,14 @@ Der Herr segne euch / und beh√ºte euch. Der Herr lasse sein Angesicht leuchten √
 }
 
 \newenvironment{Dankgebetu}[1]{ % vorher
-    \nopagebreak\Dankgebet{#1}
+    \nopagebreak[4]\Dankgebet{#1}
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
 }
 
 \newenvironment{DankgebetFBu}[1]{ % vorher
-    \nopagebreak\DankgebetFB{#1}
+    \nopagebreak[4]\DankgebetFB{#1}
     \begin{multicols}{2}
     \begin{GebetHelfer}
 }{ % danach
@@ -779,14 +781,14 @@ Der Herr segne euch / und beh√ºte euch. Der Herr lasse sein Angesicht leuchten √
 }
 
 \newenvironment{Gebetu}[1]{ % vorher
-    \nopagebreak\stk{#1}{}
+    \nopagebreak[4]\stk{#1}{}
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
 }
 
 \newenvironment{GebetPu}[1]{ % vorher
-    \nopagebreak\paragraph{#1}
+    \nopagebreak[4]\paragraph{#1}
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
@@ -794,7 +796,7 @@ Der Herr segne euch / und beh√ºte euch. Der Herr lasse sein Angesicht leuchten √
 
 \newenvironment{AKGmitLiedu}{ % vorher
     \Needspace{7\baselineskip}
-    \nopagebreak\AKGmitLied
+    \nopagebreak[4]\AKGmitLied
     \begin{GebetHelfer}
 }
 { % danach
