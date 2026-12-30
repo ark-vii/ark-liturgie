@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/30 v0.55.1 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/30 v0.55.2 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -542,7 +542,7 @@ Ich glaube an den Heiligen Geist, / die heilige christliche Kirche, / Gemeinscha
 \Priest{\ifthenelse{\equal{#1}{Trinitarischer}}{%
 Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilige Geist.
 }{
-    Der Herr segne euch / und behüte euch. Der Herr lassen sein Angesicht leuchten über euch / und sei euch gnädig. Der Herr erhebe sein Angesicht auf euch / und gebe euch Frieden.
+    Der Herr segne euch / und behüte euch. Der Herr lasse sein Angesicht leuchten über euch / und sei euch gnädig. Der Herr erhebe sein Angesicht auf euch / und gebe euch Frieden.
 }} \Korr{Amen.}
 \end{GebetHelfer}
 \fi}
