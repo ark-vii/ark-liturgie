@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/31 v0.59 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/31 v0.59.1 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -486,8 +486,6 @@
 \begin{GebetHelfer}
     \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
     \Korr{Der Himmel und Erde gemacht hat.}
-
-    \dots
 \end{GebetHelfer}
 \fi}
 \newcommand\Beichte{\if@beichte\filbreak\stk{Beichte (statt Confiteor)}{}\else\STOPPFEHLER{ark-liturgie}{Keine Beichte in Dokumentenklasse.}\fi}
@@ -500,8 +498,6 @@
     
     \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
     \Korr{Der Himmel und Erde gemacht hat.}
-
-    \dots
 \end{GebetHelfer}
 \fi}
 \newcommand\SSchuldbekenntnis{\stk{Salutatio, Schuldbekenntnis}{}
@@ -511,8 +507,6 @@
     
     \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
     \Korr{Der Himmel und Erde gemacht hat.}
-
-    \dots
 \end{GebetHelfer}
 \fi}
 \newcommand\AKG[1]{\stk{Fürbitten}{#1}
@@ -539,8 +533,6 @@
 \if@ordinarium
 \begin{GebetHelfer}
     \Oremus
-
-    \dots
 \end{GebetHelfer}
 \fi}
 
@@ -714,8 +706,6 @@ Der Herr segne euch / und behüte euch. Der Herr lasse sein Angesicht leuchten �
 \if@ordinarium
 \begin{GebetHelfer}
     \Oremus
-
-    \dots
 \end{GebetHelfer}
 \fi}
 \newcommand\Tagesgebet{\stk{Tagesgebet}{}}
