@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/30 v0.55 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/30 v0.55.1 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -731,11 +731,9 @@ Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilig
 \newenvironment{Kollekteu}{ % vorher
     \Needspace{7\baselineskip}
     \Kollekte
-    \begin{displayquote}
-    \LARGE
+    \begin{GebetHelfer}
 }{ % danach
-    \end{displayquote}
-    \par
+    \end{GebetHelfer}
 }
 
 \newenvironment{Begruessungu}{ % vorher
@@ -755,9 +753,11 @@ Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilig
 
 \newenvironment{AKGu}[2][]{ % vorher
     \AKG{#2}
+    \begin{multicols}{2}
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
+    \end{multicols}
     \par
 }
 
@@ -770,9 +770,11 @@ Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilig
 
 \newenvironment{DankgebetFBu}[1]{ % vorher
     \DankgebetFB{#1}
+    \begin{multicols}{2}
     \begin{GebetHelfer}
 }{ % danach
     \end{GebetHelfer}
+    \end{multicols}
 }
 
 \newenvironment{Gebetu}[1]{ % vorher
