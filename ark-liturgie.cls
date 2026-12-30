@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/30 v0.58 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/31 v0.59 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -605,7 +605,7 @@ Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus 
 \newcommand\epiklese{\stkNull{Epiklese}{}
 \if@ordinarium
 \begin{GebetHelfer}
-    \Priest{Gelobet seist du, / Herr des Himmels und der Erde, / dass du dich über deine Geschöpfe erbarmt / und deinen eingebornen Sohn in unser Fleisch gesandt hast. / Wir danken dir für die Erlösung, / die du uns bereitet hast / durch das heilige, allgenugsame Opfer seines Leibes und Blutes / am Stamme des Kreuzes. In seinem Namen und zu seinem Gedächtnis versammelt, / bitten wir dich, Herr:\par Sende herab auf uns den Heiligen Geist, / heilige und erneuere uns nach Leib und Seele / und gib, / dass wir unter diesem Brot und Wein / deines Sohnes wahren Leib und Blut / im rechten Glauben / zu unserm Heil empfangen, / da wir jetzt nach seinem Befehl / sein eigen Testament / also handeln und brauchen.}
+    \Priest{Gelobet seist du, / Herr des Himmels und der Erde, / dass du dich über deine Geschöpfe erbarmt / und deinen eingebornen Sohn in unser Fleisch gesandt hast. / Wir danken dir für die Erlösung, / die du uns bereitet hast / durch das heilige, allgenugsame Opfer seines Leibes und Blutes / am Stamme des Kreuzes. In seinem Namen und zu seinem Gedächtnis versammelt, / bitten wir dich, Herr:\par Sende herab auf uns den Heiligen Geist, / heilige und erneuere uns nach Leib und Seele / und gib, / dass wir unter diesem \+\ Brot und \+\ Wein / deines Sohnes wahren Leib und Blut / im rechten Glauben / zu unserm Heil empfangen, / da wir jetzt nach seinem Befehl / sein eigen Testament / also handeln und brauchen.}
 \end{GebetHelfer}
 \fi}
 \newcommand\anamnese{\stkNull{Anamnese}{}
@@ -628,11 +628,11 @@ Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus 
 \newcommand\VerbaTestamenti{\stkNull{Einsetzungsworte}{}
 \if@ordinarium
 \begin{GebetHelfer}
-    \Priest{Unser Herr Jesus Christus, / in der Nacht, da verraten ward, / nahm er das Brot, / dankte und brach's / und gab's seinen Jüngern und sprach: \textsc{Nehmet hin und esst, / das ist mein Leib, / der für euch gegeben wird. Solches tut / zu meinem Gedächtnis.}}
+    \Priest{Unser Herr Jesus Christus, / in der Nacht, da verraten ward, / nahm er das Brot, / dankte und brach's / und gab's seinen Jüngern und sprach: \textsc{Nehmet hin und esst, / \+\ das ist mein Leib, / der für euch gegeben wird. Solches tut / zu meinem Gedächtnis.}}
 
     \rubrik{Elevation.}
 
-    \Priest{Desselbigengleichen nahm er auch den Kelch / nach dem Abendmahl, / und dankte / und gab ihnen den und sprach: \textsc{Nehmet hin und trinket alle daraus, / dieser Kelch ist das neue Testament in meinem Blut, / das für euch vergossen wird / zur Vergebung der Sünden. Solches tut, / so oft ihr's trinket, / zu meinem Gedächtnis.}}
+    \Priest{Desselbigengleichen nahm er auch den Kelch / nach dem Abendmahl, / und dankte / und gab ihnen den und sprach: \textsc{Nehmet hin und trinket alle daraus, / dieser Kelch ist das neue Testament \+\ in meinem Blut, / das für euch vergossen wird / zur Vergebung der Sünden. Solches tut, / so oft ihr's trinket, / zu meinem Gedächtnis.}}
 
     \rubrik{Elevation.}
 \end{GebetHelfer}
@@ -704,9 +704,9 @@ Wir glauben an den Heiligen Geist, / der Herr ist und lebendig macht, / der aus 
 \if@ordinarium
 \begin{GebetHelfer}
 \Priest{\ifthenelse{\equal{#1}{Trinitarischer}}{%
-Es segne euch der allmächtige Gott, / der Vater / und der Sohn / und der Heilige Geist.
+Es segne euch der allmächtige Gott, / \+\ der Vater / und der Sohn / und der Heilige Geist.
 }{%
-Der Herr segne euch / und behüte euch. Der Herr lasse sein Angesicht leuchten über euch / und sei euch gnädig. Der Herr erhebe sein Angesicht auf euch / und gebe euch Frieden.
+Der Herr segne euch / und behüte euch. Der Herr lasse sein Angesicht leuchten über euch / und sei euch gnädig. Der Herr erhebe sein Angesicht auf euch / und gebe euch \+\ Frieden.
 }} \Korr{Amen.}
 \end{GebetHelfer}
 \fi}
