@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/31 v0.62 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/31 v0.62.1 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -487,7 +487,7 @@
     \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
     \Korr{Der Himmel und Erde gemacht hat.}
 
-    \Priest{Wir sind hier versammelt, um miteinander Gottes Wort zu hören, \if@abendmahl\else und\fi ihn im Gebet und Loblied anzurufen\if@abendmahl, und das Mahl des Herrn miteinander zu feiern\fi.
+    \Priest{Wir sind hier versammelt, um miteinander Gottes Wort zu hören, \if@abendmahl\else und\fi\ ihn im Gebet und Loblied anzurufen\if@abendmahl\ und das Mahl des Herrn miteinander zu feiern\fi.
     
     Vor Gott erkennen wir, / daß wir gesündigt haben / in Gedanken, / Worten und in dem, / was wir getan oder unterlassen haben. Aus eigener Kraft können wir nicht frei werden. Darum sehen wir auf / Christus und beten: / Gott sei mir Sünder gnädig.}
     
@@ -509,7 +509,7 @@
     \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
     \Korr{Der Himmel und Erde gemacht hat.}
 
-    \Priest{Wir sind hier versammelt, um miteinander Gottes Wort zu hören, \if@abendmahl\else und\fi ihn im Gebet und Loblied anzurufen\if@abendmahl, und das Mahl des Herrn miteinander zu feiern\fi.
+    \Priest{Wir sind hier versammelt, um miteinander Gottes Wort zu hören, \if@abendmahl\else und\fi\ ihn im Gebet und Loblied anzurufen\if@abendmahl\ und das Mahl des Herrn miteinander zu feiern\fi.
     
     Vor Gott erkennen wir, / daß wir gesündigt haben / in Gedanken, / Worten und in dem, / was wir getan oder unterlassen haben. Aus eigener Kraft können wir nicht frei werden. Darum sehen wir auf / Christus und beten: / Gott sei mir Sünder gnädig.}
     
