@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/31 v0.63 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/31 v0.64 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -380,6 +380,7 @@
 \newcommand\Gemeinde[1]{\par\textcolor{\@farbe!80}{\textbf{G.}}\ #1}
 \newcommand\Korr[1]{\mbox{\textcolor{\@farbe!80}{\textbf{$\divideontimes$}}\ #1}}
 \newcommand\Priest[1]{\par\noindent\textcolor{\@farbe!80}{\textbf{P.}}\ #1}
+\newcommand\Alle[1]{\par\noindent\textcolor{\@farbe!80}{\textbf{A.}}\ #1}
 \let\Liturg\Priest
 \newcommand\Prediger[1]{\noindent\textcolor{\@farbe!80}{\textbf{P.}}\ #1}
 \newcommand\Kantor[1]{\noindent\textcolor{\@farbe!80}{\textbf{K.}}\ #1}
@@ -491,7 +492,7 @@
     
     Vor Gott erkennen wir, / daß wir gesündigt haben / in Gedanken, / Worten / und in dem, / was wir getan / oder unterlassen haben. Aus eigener Kraft können wir nicht frei werden. Darum sehen wir auf Christus / und beten: / Gott sei mir Sünder gnädig.}
     
-    Der allmächtige Gott erbarme sich unser, / er vergebe uns unsere Sünde / und führe uns zum ewigen Leben. / Amen.
+    \Alle{Der allmächtige Gott erbarme sich unser, / er vergebe uns unsere Sünde / und führe uns zum ewigen Leben. / Amen.}
     
     \Priest{Der barmherzige Gott hat sich unser erbarmt. Jesus Christus ist für uns gestorben. Durch ihn vergibt uns Gott / und macht uns zu seinen Kindern. Wer glaubt und getauft ist, / der wird selig werden. Das gebe Gott uns allen.}
     
@@ -513,7 +514,7 @@
     
     Vor Gott erkennen wir, / daß wir gesündigt haben / in Gedanken, / Worten / und in dem, / was wir getan / oder unterlassen haben. Aus eigener Kraft können wir nicht frei werden. Darum sehen wir auf Christus / und beten: / Gott sei mir Sünder gnädig.}
     
-    Der allmächtige Gott erbarme sich unser, / er vergebe uns unsere Sünde / und führe uns zum ewigen Leben. / Amen.
+    \Alle{Der allmächtige Gott erbarme sich unser, / er vergebe uns unsere Sünde / und führe uns zum ewigen Leben. / Amen.}
     
     \Priest{Der barmherzige Gott hat sich unser erbarmt. Jesus Christus ist für uns gestorben. Durch ihn vergibt uns Gott / und macht uns zu seinen Kindern. Wer glaubt und getauft ist, / der wird selig werden. Das gebe Gott uns allen.}
     
