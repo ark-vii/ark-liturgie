@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/31 v0.60.1 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/31 v0.61 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -533,12 +533,16 @@
 \if@ordinarium
 \begin{GebetHelfer}
     \Oremus
+
+    \stille
 \end{GebetHelfer}
 \fi}
 \newcommand\AKGmitLied[2]{\stk{Fürbitten}{(#1) mit #2}\zulieder{\textit{Füb.} #2}
 \if@ordinarium
 \begin{GebetHelfer}
     \Oremus
+
+    \stille
 \end{GebetHelfer}
 \fi}
 
@@ -553,6 +557,8 @@
 \if@ordinarium
 \begin{GebetHelfer}
     \Oremus
+
+    \stille
 \end{GebetHelfer}
 \fi}
 
@@ -560,6 +566,8 @@
 \if@ordinarium
 \begin{GebetHelfer}
     \Oremus
+
+    \stille
 \end{GebetHelfer}
 \fi}
 
@@ -726,10 +734,26 @@ Der Herr segne euch / und behüte euch. Der Herr lasse sein Angesicht leuchten �
 \if@ordinarium
 \begin{GebetHelfer}
     \Oremus
+
+    \stille
 \end{GebetHelfer}
 \fi}
-\newcommand\Tagesgebet{\stk{Tagesgebet}{}}
-\newcommand\Eingangsgebet{\stk{Eingangsgebet}{}}
+\newcommand\Tagesgebet{\stk{Tagesgebet}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Oremus
+
+    \stille
+\end{GebetHelfer}
+\fi}
+\newcommand\Eingangsgebet{\stk{Eingangsgebet}{}
+\if@ordinarium
+\begin{GebetHelfer}
+    \Oremus
+
+    \stille
+\end{GebetHelfer}
+\fi}
 
 % stk
 \newcommand\stkNull[2]{%
