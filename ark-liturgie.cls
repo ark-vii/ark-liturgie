@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/31 v0.60 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/31 v0.60.1 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -722,7 +722,7 @@ Der Herr segne euch / und beh√ºte euch. Der Herr lasse sein Angesicht leuchten √
 }} \Korr{Amen.}
 \end{GebetHelfer}
 \fi}
-\newcommand\Kollekte[1]{\stk{Kollektengebet}{(#1)}
+\newcommand\Kollekte[1]{\stk{Kollektengebet}{#1}
 \if@ordinarium
 \begin{GebetHelfer}
     \Oremus
