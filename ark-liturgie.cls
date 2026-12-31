@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/31 v0.61 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/31 v0.62 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -532,17 +532,13 @@
 \newcommand\AKG[1]{\stk{F체rbitten}{#1}
 \if@ordinarium
 \begin{GebetHelfer}
-    \Oremus
-
-    \stille
+    \Oremus\ \stille
 \end{GebetHelfer}
 \fi}
 \newcommand\AKGmitLied[2]{\stk{F체rbitten}{(#1) mit #2}\zulieder{\textit{F체b.} #2}
 \if@ordinarium
 \begin{GebetHelfer}
-    \Oremus
-
-    \stille
+    \Oremus\ \stille
 \end{GebetHelfer}
 \fi}
 
@@ -556,18 +552,14 @@
 \newcommand\Dankgebet[1]{\stk{Dankgebet (#1)}{}
 \if@ordinarium
 \begin{GebetHelfer}
-    \Oremus
-
-    \stille
+    \Oremus\ \stille
 \end{GebetHelfer}
 \fi}
 
 \newcommand\DankgebetFB[1]{\stk{Dankgebet mit F체rbitten (#1)}{}
 \if@ordinarium
 \begin{GebetHelfer}
-    \Oremus
-
-    \stille
+    \Oremus\ \stille
 \end{GebetHelfer}
 \fi}
 
@@ -733,25 +725,19 @@ Der Herr segne euch / und beh체te euch. Der Herr lasse sein Angesicht leuchten �
 \newcommand\Kollekte[1]{\stk{Kollektengebet}{#1}
 \if@ordinarium
 \begin{GebetHelfer}
-    \Oremus
-
-    \stille
+    \Oremus\ \stille
 \end{GebetHelfer}
 \fi}
 \newcommand\Tagesgebet{\stk{Tagesgebet}{}
 \if@ordinarium
 \begin{GebetHelfer}
-    \Oremus
-
-    \stille
+    \Oremus\ \stille
 \end{GebetHelfer}
 \fi}
 \newcommand\Eingangsgebet{\stk{Eingangsgebet}{}
 \if@ordinarium
 \begin{GebetHelfer}
-    \Oremus
-
-    \stille
+    \Oremus\ \stille
 \end{GebetHelfer}
 \fi}
 
