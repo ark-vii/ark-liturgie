@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ark-liturgie}[2026/12/31 v0.59.1 ARK-Liturgie]
+\ProvidesClass{ark-liturgie}[2026/12/31 v0.60 ARK-Liturgie]
 
 \newif\if@predigt\@predigtfalse
 \DeclareOption{predigt}{\@predigttrue}
@@ -486,6 +486,16 @@
 \begin{GebetHelfer}
     \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
     \Korr{Der Himmel und Erde gemacht hat.}
+
+    \Priest{Wir sind hier versammelt, um miteinander Gottes Wort zu hören, \if@abendmahl\else und\fi ihn im Gebet und Loblied anzurufen\if@abendmahl, und das Mahl des Herrn miteinander zu feiern\fi.
+    
+    Vor Gott erkennen wir, / daß wir gesündigt haben / in Gedanken, / Worten und in dem, / was wir getan oder unterlassen haben. Aus eigener Kraft können wir nicht frei werden. Darum sehen wir auf / Christus und beten: / Gott sei mir Sünder gnädig.}
+    
+    Der allmächtige Gott erbarme sich unser, / er vergebe uns unsere Sünde / und führe uns zum ewigen Leben. / Amen.
+    
+    \Priest{Der barmherzige Gott hat sich unser erbarmt. Jesus Christus ist für uns gestorben. Durch ihn vergibt uns Gott / und macht uns zu seinen Kindern. Wer glaubt und getauft ist, / der wird selig werden. Das gebe Gott uns allen.}
+    
+    \Korr{Amen.}
 \end{GebetHelfer}
 \fi}
 \newcommand\Beichte{\if@beichte\filbreak\stk{Beichte (statt Confiteor)}{}\else\STOPPFEHLER{ark-liturgie}{Keine Beichte in Dokumentenklasse.}\fi}
@@ -498,6 +508,16 @@
     
     \Priest{Unsere Hilfe steht im Namen des Herrn.}\\
     \Korr{Der Himmel und Erde gemacht hat.}
+
+    \Priest{Wir sind hier versammelt, um miteinander Gottes Wort zu hören, \if@abendmahl\else und\fi ihn im Gebet und Loblied anzurufen\if@abendmahl, und das Mahl des Herrn miteinander zu feiern\fi.
+    
+    Vor Gott erkennen wir, / daß wir gesündigt haben / in Gedanken, / Worten und in dem, / was wir getan oder unterlassen haben. Aus eigener Kraft können wir nicht frei werden. Darum sehen wir auf / Christus und beten: / Gott sei mir Sünder gnädig.}
+    
+    Der allmächtige Gott erbarme sich unser, / er vergebe uns unsere Sünde / und führe uns zum ewigen Leben. / Amen.
+    
+    \Priest{Der barmherzige Gott hat sich unser erbarmt. Jesus Christus ist für uns gestorben. Durch ihn vergibt uns Gott / und macht uns zu seinen Kindern. Wer glaubt und getauft ist, / der wird selig werden. Das gebe Gott uns allen.}
+    
+    \Korr{Amen.}
 \end{GebetHelfer}
 \fi}
 \newcommand\SSchuldbekenntnis{\stk{Salutatio, Schuldbekenntnis}{}
